@@ -12,7 +12,7 @@ import { useAuth } from '../context/AuthContext.jsx'
 // Picks what to show inside the dashboard for a role and section
 function Content({ role, section, label, user }) {
   if (section === 'profile') return <ProfilePanel role={role} user={user} />
-  if (section === 'health') return <SystemHealth />
+  if (section === 'health') return <SystemHealth role={role}/>
   if (role === 'parent') return <ParentSection section={section} />
   if (role === 'operator') return <OperatorSection section={section} />
     if (role === 'admin') return <AdminSection section={section} />

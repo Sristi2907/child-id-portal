@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext.jsx'
+import ThemeToggle from '../components/ThemeToggle.jsx'
+
 const ROLES = [
   { value: 'admin', label: 'Admin' },
   { value: 'operator', label: 'Operator' },
@@ -8,7 +10,7 @@ const ROLES = [
 ]
 
 export default function Login() {
-  const navigate = useNavigate()  
+  const navigate = useNavigate()
   const { login } = useAuth()
   const [userId, setUserId] = useState('')
   const [role, setRole] = useState('')
@@ -45,7 +47,6 @@ export default function Login() {
       return
     }
 
-    
     const result = login({ userId, role })
     if (!result.ok) {
       setMessage({ type: 'error', text: result.error })
@@ -64,7 +65,7 @@ export default function Login() {
 
   return (
     <div className="flex min-h-screen flex-col text-slate-900">
-      {/* Top bar: Back on the left, Refresh on the right */}
+      {/* Top bar: Back on the left; Refresh and theme switch on the right */}
       <header className="flex items-center justify-between gap-2 p-4">
         <Link
           to="/"
@@ -72,12 +73,16 @@ export default function Login() {
         >
           Back
         </Link>
-        <button
-          onClick={() => window.location.reload()}
-          className="min-h-11 rounded-md border border-slate-300 bg-white px-4 hover:border-teal-700"
-        >
-          Refresh
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            onClick={() => window.location.reload()}
+            className="min-h-11 rounded-md border border-slate-300 bg-white px-4 hover:border-teal-700"
+          >
+            Refresh
+          </button>
+          {/* Theme switch is always the last button on the right */}
+          <ThemeToggle />
+        </div>
       </header>
 
       <main className="flex flex-1 items-start justify-center px-4 pb-12 sm:items-center">

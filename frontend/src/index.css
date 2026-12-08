@@ -1,1 +1,51 @@
 @import "tailwindcss";
+
+/* Dark theme: the same colour names are remapped, so no page needs extra classes */
+.dark {
+  color-scheme: dark;
+
+  /* Surfaces and text */
+  --color-white: #1e293b;
+  --color-slate-50: #0f172a;
+  --color-slate-100: #334155;
+  --color-slate-200: #334155;
+  --color-slate-300: #475569;
+  --color-slate-500: #94a3b8;
+  --color-slate-600: #94a3b8;
+  --color-slate-700: #cbd5e1;
+  --color-slate-800: #e2e8f0;
+  --color-slate-900: #f1f5f9;
+
+  /* Page gradient and soft blobs */
+  --color-sky-50: #0b1b2b;
+  --color-teal-50: #0d2a2b;
+  --color-amber-50: #26200f;
+  --color-teal-200: #115e59;
+  --color-amber-200: #78350f;
+  --color-rose-200: #881337;
+
+  /* The main teal is lighter on a dark background */
+  --color-teal-700: #2dd4bf;
+  --color-teal-800: #5eead4;
+
+  /* Status colours */
+  --color-green-50: #0f2f1d;
+  --color-green-100: #14532d;
+  --color-green-200: #166534;
+  --color-green-900: #bbf7d0;
+  --color-red-50: #3b1519;
+  --color-red-100: #450a0a;
+  --color-red-200: #5b1a1a;
+  --color-red-300: #991b1b;
+  --color-red-700: #fca5a5;
+  --color-red-800: #fca5a5;
+  --color-red-900: #fecaca;
+  --color-amber-100: #422006;
+  --color-amber-800: #fcd34d;
+  --color-amber-900: #fde68a;
+}
+
+/* The home title uses plain black in light mode */
+.dark .text-black {
+  color: #f8fafc;
+}

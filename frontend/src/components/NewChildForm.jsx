@@ -70,6 +70,14 @@ export default function NewChildForm() {
   const request = requests.find((r) => r.id === requestId)
   const consentStatus = request ? request.status : ''
 
+  // Label of the consent button follows the status of the request
+  const consentButtonLabel =
+    consentStatus === 'Rejected' || consentStatus === 'Cancelled'
+      ? 'Send again'
+      : consentStatus === 'Waiting'
+        ? 'View status'
+        : 'Send consent'
+
   // Close the popup with the Escape key
   useEffect(() => {
     if (!showPopup) return
@@ -131,12 +139,21 @@ export default function NewChildForm() {
       setShowPopup(true)
       return
     }
+    // Already approved: no need to ask the parent again
+    if (consentStatus === 'Approved') {
+      setMessage({ type: 'info', text: 'Consent is already approved. You can submit now.' })
+      return
+    }
     if (!name.trim()) {
       setMessage({ type: 'error', text: 'Enter the child name first.' })
       return
     }
     if (!isValidAge(age)) {
       setMessage({ type: 'error', text: 'Enter the child age (0 to 17 years) to send consent.' })
+      return
+    }
+    if (aadhaar.length !== 12) {
+      setMessage({ type: 'error', text: 'Enter the child Aadhaar number (12 digits) to send consent.' })
       return
     }
     if (parentMobile.length !== 10) {
@@ -147,6 +164,8 @@ export default function NewChildForm() {
     const id = addRequest({
       child: name.trim(),
       childAge: Number(age),
+      // Only the last 4 digits are kept, the full number is never stored
+      aadhaarLast4: aadhaar.slice(-4),
       parentMobile,
       operatorId: user.userId,
       operatorName: user.name,
@@ -180,6 +199,17 @@ export default function NewChildForm() {
     }
     if (!linked) {
       setMessage({ type: 'error', text: 'Link the device first.' })
+      return
+    }
+    if (consentStatus === 'Rejected') {
+      setMessage({
+        type: 'error',
+        text: 'The parent rejected the request. Click Send again to ask once more.',
+      })
+      return
+    }
+    if (consentStatus === 'Waiting') {
+      setMessage({ type: 'error', text: 'Still waiting for the parent to respond.' })
       return
     }
     if (consentStatus !== 'Approved') {
@@ -256,7 +286,10 @@ export default function NewChildForm() {
               inputMode="numeric"
               autoComplete="off"
               value={aadhaar}
-              onChange={(e) => setAadhaar(onlyDigits(e.target.value, 12))}
+              onChange={(e) => {
+                resetConsent()
+                setAadhaar(onlyDigits(e.target.value, 12))
+              }}
               className={inputClass}
             />
           </div>
@@ -353,7 +386,7 @@ export default function NewChildForm() {
             onClick={handleSendConsent}
             className="min-h-11 flex-1 rounded-md border border-slate-300 px-4 font-bold hover:border-teal-700"
           >
-            Send consent
+            {consentButtonLabel}
           </button>
           <button
             type="button"
@@ -365,9 +398,17 @@ export default function NewChildForm() {
         </div>
 
         {request && (
-          <p className="mt-4 flex items-center gap-2 text-sm text-slate-600">
-            Parent consent: <Badge value={request.status} />
-          </p>
+          <div className="mt-4 text-sm text-slate-600">
+            <p className="flex items-center gap-2">
+              Parent consent: <Badge value={request.status} />
+            </p>
+            {request.status === 'Rejected' && (
+              <p className="mt-1">
+                The parent rejected this request. The child cannot be registered without
+                approval. Click Send again to ask once more.
+              </p>
+            )}
+          </div>
         )}
       </form>
 
@@ -418,5 +459,5 @@ export default function NewChildForm() {
         </div>
       )}
     </>
-  )
+  )s
 }

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import ThemeToggle from '../components/ThemeToggle.jsx'
 
 // Decorative picture: a protective shield with a check mark above a parent holding a child's hand
 function SafetyIllustration() {
@@ -91,14 +92,18 @@ export default function Home() {
         aria-hidden="true"
       />
 
-      {/* Header bar: Health check on the left, Refresh on the right */}
+      {/* Header bar: Health check on the left; Refresh and theme switch on the right */}
       <header className="relative z-10 flex items-center justify-between gap-2 p-4">
         <button onClick={handleHealthCheck} className={topButton}>
           Health check
         </button>
-        <button onClick={() => window.location.reload()} className={topButton}>
-          Refresh
-        </button>
+        <div className="flex items-center gap-2">
+          <button onClick={() => window.location.reload()} className={topButton}>
+            Refresh
+          </button>
+          {/* Theme switch is always the last button on the right */}
+          <ThemeToggle />
+        </div>
       </header>
 
       <main className="relative z-10 flex flex-1 flex-col items-center justify-center px-4 py-8 text-center">

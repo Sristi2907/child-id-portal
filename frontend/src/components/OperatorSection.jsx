@@ -5,9 +5,17 @@ import { useAuth } from '../context/AuthContext.jsx'
 // Show only the last 4 digits of a mobile number
 const maskMobile = (mobile) => '******' + mobile.slice(-4)
 
+// Show only the last 4 digits of the Aadhaar number, like XXXX XXXX 1234
+const maskAadhaar = (last4) => (last4 ? 'XXXX XXXX ' + last4 : '-')
+
 const columns = [
-  { key: 'id', label: 'Request' },
-  { key: 'childAge', label: 'Child age', render: (row) => row.childAge ?? '-' },
+  { key: 'child', label: 'Child name', render: (row) => row.child || '-' },
+  { key: 'childAge', label: 'Age', render: (row) => row.childAge ?? '-' },
+  {
+    key: 'aadhaarLast4',
+    label: 'Aadhaar no.',
+    render: (row) => maskAadhaar(row.aadhaarLast4),
+  },
   {
     key: 'parentMobile',
     label: 'Parent mobile',
