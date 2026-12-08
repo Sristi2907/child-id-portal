@@ -459,5 +459,5 @@ export default function NewChildForm() {
         </div>
       )}
     </>
-  )s
+  )
 }
