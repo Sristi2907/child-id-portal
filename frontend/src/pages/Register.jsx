@@ -90,7 +90,7 @@ export default function Register() {
       : 'bg-amber-50 text-amber-800'
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-100 text-slate-900">
+    <div className="flex min-h-screen flex-col text-slate-900">
       {/* Top bar: Back on the left, Refresh on the right */}
       <header className="flex items-center justify-between gap-2 p-4">
         <Link

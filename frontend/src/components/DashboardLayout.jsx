@@ -11,9 +11,9 @@ export default function DashboardLayout({ role, section, children }) {
     'flex min-h-11 items-center whitespace-nowrap rounded-md px-3 text-left hover:bg-slate-100'
 
   return (
-    <div className="min-h-screen bg-slate-100 text-slate-900 md:grid md:grid-cols-[240px_1fr]">
+        <div className="min-h-screen text-slate-900 md:grid md:grid-cols-[240px_1fr]">
       {/* Sidebar: horizontal scroll bar on phones, vertical on md and up */}
-      <aside className="border-b border-slate-200 bg-white md:border-b-0 md:border-r">
+            <aside className="border-b border-slate-200 bg-white/80 backdrop-blur md:border-b-0 md:border-r">
         <nav
           aria-label="Dashboard menu"
           className="flex items-center gap-1 overflow-x-auto p-2 md:flex-col md:items-stretch md:overflow-visible md:p-3"
