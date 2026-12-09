@@ -5,6 +5,9 @@ import { useAuth } from '../context/AuthContext.jsx'
 // Show only the last 4 digits of a mobile number
 const maskMobile = (mobile) => '******' + mobile.slice(-4)
 
+// Show only the last 4 digits of the Aadhaar number, like XXXX XXXX 1234
+const maskAadhaar = (last4) => (last4 ? 'XXXX XXXX ' + last4 : '-')
+
 // Sections that have no data source yet (the backend will fill them later)
 const EMPTY_TEXT = {
   identities: 'No identities yet. Children will appear here once registrations are saved.',
@@ -16,6 +19,11 @@ const EMPTY_TEXT = {
 const consentColumns = [
   { key: 'id', label: 'Request' },
   { key: 'child', label: 'Child' },
+  {
+    key: 'aadhaarLast4',
+    label: 'Aadhaar no.',
+    render: (row) => maskAadhaar(row.aadhaarLast4),
+  },
   {
     key: 'parentMobile',
     label: 'Parent mobile',
