@@ -217,14 +217,14 @@ export default function Register() {
           <div className="mt-6 flex gap-3">
             <button
               type="submit"
-              className="min-h-11 flex-1 rounded-md bg-green-100 px-4 font-bold text-green-900 hover:bg-green-200"
+              className="min-h-11 flex-1 rounded-md bg-teal-700 px-4 font-bold text-white hover:bg-teal-800"
             >
               Submit
             </button>
             <button
               type="button"
               onClick={handleClear}
-              className="min-h-11 flex-1 rounded-md bg-red-100 px-4 font-bold text-red-900 hover:bg-red-200"
+              className="min-h-11 flex-1 rounded-md border border-slate-300 bg-white px-4 font-bold text-slate-700 hover:bg-slate-50"
             >
               Clear
             </button>

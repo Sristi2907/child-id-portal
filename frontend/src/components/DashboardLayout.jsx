@@ -238,7 +238,7 @@ export default function DashboardLayout({ role, section, children }) {
                 logout()
                 navigate('/login')
               }}
-              className="min-h-11 rounded-md bg-red-100 px-4 font-bold text-red-900 hover:bg-red-200"
+              className="min-h-11 rounded-md border border-slate-300 bg-white px-4 font-bold text-slate-700 hover:bg-slate-50"
             >
               Logout
             </button>

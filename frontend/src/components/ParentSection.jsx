@@ -31,14 +31,14 @@ function ConsentsTable() {
             <button
               type="button"
               onClick={() => setStatus(row.id, 'Approved')}
-              className="min-h-11 rounded-md bg-green-100 px-4 font-bold text-green-900 hover:bg-green-200"
+              className="min-h-11 rounded-md bg-teal-700 px-4 font-bold text-white hover:bg-teal-800"
             >
               Approve
             </button>
             <button
               type="button"
               onClick={() => setStatus(row.id, 'Rejected')}
-              className="min-h-11 rounded-md bg-red-100 px-4 font-bold text-red-900 hover:bg-red-200"
+              className="min-h-11 rounded-md border border-slate-300 bg-white px-4 font-bold text-slate-700 hover:bg-slate-50"
             >
               Reject
             </button>
